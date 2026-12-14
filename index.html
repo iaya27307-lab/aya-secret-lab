@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الباشمهندسة آية السري</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="theme-color" content="#ec4899" />
+  <style>
+    :root {
+      --bg: #fdf2f8;
+      --card: #ffffff;
+      --accent: #ec4899;
+      --accent-soft: #fce7f3;
+      --lavender: #ede9fe;
+      --text: #3b0764;
+      --muted: #7e22ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--lavender) 100%);
+      color: var(--text);
+      padding-bottom: 76px;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--card);
+      padding: 14px 16px;
+      border-bottom: 1px solid #f5d0fe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 12px;
+      object-fit: cover; border: 2px solid var(--accent);
+    }
+    .brand h1 { margin: 0; font-size: 1rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .lock-badge {
+      background: var(--accent-soft);
+      color: #9d174d;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    main { padding: 14px 16px; max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.08);
+      border: 1px solid #fae8ff;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1rem; color: #831843; }
+    .rhythm {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .slot {
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: #fdf4ff;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    input[type="text"] {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e9d5ff;
+      font-size: 0.85rem;
+      flex: 1;
+    }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid #f3e8ff;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0;
+    }
+    nav button {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 6px;
+      cursor: pointer;
+    }
+    nav button.active { color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon.png" alt="أيقونة مختبر آية" />
+      <div>
+        <h1>مختبر الباشمهندسة آية السري</h1>
+        <p id="today-banner">جاري تحديد اليوم...</p>
+      </div>
+    </div>
+    <div class="lock-badge" id="guard-status">حظر 5:30–8:00 م تلقائي</div>
+  </header>
+
+  <main>
+    <section id="tab-day" class="tab-pane active">
+      <div class="card">
+        <h2 id="prep-title">تجهيز اليوم لمواد الغد</h2>
+        <div id="tomorrow-classes"></div>
+        <div class="row">
+          <input type="text" id="new-prep" placeholder="أضيفي مادة أو مهمة لمذاكرة الغد..." />
+          <button class="btn" onclick="addPrep()">إضافة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>إيقاع اليوم الدراسي</h2>
+        <div class="rhythm">
+          <div class="slot"><strong>الاستيقاظ:</strong> 6:00 ص</div>
+          <div class="slot"><strong>العودة:</strong> 4:00 م</div>
+          <div class="slot"><strong>المذاكرة:</strong> 5:30 م – 8:00 م</div>
+          <div class="slot"><strong>وقت حر:</strong> 8:00 م – 10:00 م</div>
+          <div class="slot"><strong>النوم:</strong> 10:00 م</div>
+          <div class="slot"><strong>قفل المشتتات:</strong> TikTok, IG, FB (واتساب مسموح)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-ai" class="tab-pane">
+      <div class="card">
+        <h2>ملفات الـ AI وبنك الأسئلة (PDF & Question Bank)</h2>
+        <div id="ai-files"></div>
+        <div class="row">
+          <input type="text" id="ai-file-name" placeholder="اسم ملف PDF أو Question Bank للـ AI..." />
+          <button class="btn" onclick="addAiFile()">حفظ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-capstone" class="tab-pane">
+      <div class="card">
+        <h2>مهام Capstone</h2>
+        <div id="capstone-list"></div>
+        <div class="row">
+          <input type="text" id="capstone-input" placeholder="مهمة جديدة في مشروع الكابستون..." />
+          <button class="btn" onclick="addCapstone()">إضافة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" onclick="switchTab('day', this)">اليوم</button>
+    <button onclick="switchTab('ai', this)">الـ AI</button>
+    <button onclick="switchTab('capstone', this)">الكابستون</button>
+  </nav>
+
+  <script>
+    const daysAr = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const scheduleByToday = {
+      'الأحد': ['ذكاء اصطناعي (مذاكرة لحصص الاثنين)', 'مراجعة دينية خفيفة'],
+      'الاثنين': ['ذكاء اصطناعي (مذاكرة لحصص الثلاثاء)'],
+      'الثلاثاء': ['ذكاء اصطناعي (مذاكرة لحصص الأربعاء)'],
+      'الأربعاء': ['ذكاء اصطناعي (مذاكرة لحصص الخميس)'],
+      'الخميس': ['مراجعة أسبوعية للـ AI وتجهيز الأحد'],
+      'الجمعة': ['مراجعة دينية خفيفة + ترتيب ملفات AI'],
+      'السبت': ['تجهيز مواد الأحد (الذكاء الاصطناعي)']
+    };
+
+    const now = new Date();
+    const todayName = daysAr[now.getDay()];
+    const tomorrowName = daysAr[(now.getDay() + 1) % 7];
+
+    document.getElementById('today-banner').textContent = `النهاردة ${todayName} • تجهيز غداً (${tomorrowName})`;
+    document.getElementById('prep-title').textContent = `مذاكرة النهاردة (${todayName}) لحصص ${tomorrowName}`;
+
+    function updateGuardBadge() {
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const active = mins >= (17 * 60 + 30) && mins <= (20 * 60);
+      const badge = document.getElementById('guard-status');
+      badge.textContent = active
+        ? 'وضع التركيز نشط: حظر TikTok, IG, FB'
+        : 'حظر تلقائي وقت المذاكرة 5:30–8:00 م';
+    }
+    updateGuardBadge();
+
+    function loadList(key, defaults) {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : defaults;
+    }
+    function saveList(key, arr) {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    let prepItems = loadList('aya_prep_' + todayName, scheduleByToday[todayName] || ['مذاكرة الذكاء الاصطناعي']);
+    let aiFiles = loadList('aya_ai_files', [
+      'Machine Learning Fundamentals - Lecture PDF',
+      'Neural Networks Question Bank'
+    ]);
+    let capItems = loadList('aya_capstone', ['تحديد فكرة مشروع Capstone للذكاء الاصطناعي']);
+
+    function renderAll() {
+      const prepEl = document.getElementById('tomorrow-classes');
+      prepEl.innerHTML = prepItems.map((t, i) =>
+        `<div class="list-item"><span>${t}</span><button class="btn" onclick="delItem('prep',${i})">حذف</button></div>`
+      ).join('');
+
+      const aiEl = document.getElementById('ai-files');
+      aiEl.innerHTML = aiFiles.map((t, i) =>
+        `<div class="list-item"><span>📄 ${t}</span><button class="btn" onclick="delItem('ai',${i})">حذف</button></div>`
+      ).join('');
+
+      const capEl = document.getElementById('capstone-list');
+      capEl.innerHTML = capItems.map((t, i) =>
+        `<div class="list-item"><span>✨ ${t}</span><button class="btn" onclick="delItem('cap',${i})">حذف</button></div>`
+      ).join('');
+    }
+
+    function addPrep() {
+      const inp = document.getElementById('new-prep');
+      if (!inp.value.trim()) return;
+      prepItems.push(inp.value.trim());
+      saveList('aya_prep_' + todayName, prepItems);
+      inp.value = '';
+      renderAll();
+    }
+
+    function addAiFile() {
+      const inp = document.getElementById('ai-file-name');
+      if (!inp.value.trim()) return;
+      aiFiles.push(inp.value.trim());
+      saveList('aya_ai_files', aiFiles);
+      inp.value = '';
+      renderAll();
+    }
+
+    function addCapstone() {
+      const inp = document.getElementById('capstone-input');
+      if (!inp.value.trim()) return;
+      capItems.push(inp.value.trim());
+      saveList('aya_capstone', capItems);
+      inp.value = '';
+      renderAll();
+    }
+
+    function delItem(kind, idx) {
+      if (kind === 'prep') { prepItems.splice(idx, 1); saveList('aya_prep_' + todayName, prepItems); }
+      if (kind === 'ai') { aiFiles.splice(idx, 1); saveList('aya_ai_files', aiFiles); }
+      if (kind === 'cap') { capItems.splice(idx, 1); saveList('aya_capstone', capItems); }
+      renderAll();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    renderAll();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
